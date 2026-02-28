@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <link rel="icon" href="http://127.0.0.1:3000/logo2.jpg">
+  <link rel="stylesheet" href="Menu.css">
+  <title>CAFE MENU</title>
+  <style>
+    .navbar-nav .nav-link {
+      font-size: 1.1rem;
+      transition: color 0.3s ease;
+    }
+
+    .navbar-nav .nav-link:hover {
+      color: white !important;
+    }
+
+    .navbar-collapse .nav-link:hover {
+      color: white !important;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header style="background-color:#cdbba4;">
+    <nav class="navbar navbar-expand-lg navbar-light shadow-sm" style="background-color:#cdbba4;">
+
+      <div class="container-fluid px-5">
+
+        <a class="navbar-brand" href="#">
+          <img src="logo2.jpg" alt="logo" height="100">
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+         <ul class="navbar-nav mx-auto gap-4">
+    <li class="nav-item" id="homeNav">
+        <a class="nav-link fs-4 text-dark" href="index.html">Home</a>
+    </li>
+
+    <li class="nav-item" id="menuNav">
+        <a class="nav-link fs-4 text-dark" href="Menu.html">Menu</a>
+    </li>
+
+    <li class="nav-item" id="contactNav">
+        <a class="nav-link fs-4 text-dark" href="Contact us.html">Contact Us</a>
+    </li>
+
+    <li class="nav-item" id="signupNav">
+        <a class="nav-link fs-4 text-dark" href="SignUp.html">SignUp</a>
+    </li>
+
+    <li class="nav-item" id="loginNav">
+        <a class="nav-link fs-4 text-dark" href="Login.html">Login</a>
+    </li>
+
+    <li class="nav-item" id="logoutNav">
+        <a class="nav-link fs-4 text-dark" href="Logout.html">Logout</a>
+    </li>
+</ul>
+        </div>
+
+      </div>
+    </nav>
+  </header>
+
+
+
+  <div class="menu-container">
+
+    <h1 class="menu-title">☕Cafe Menu</h1>
+
+    <section class="menu-section">
+      <h2>Drinks</h2>
+      <ul>
+        <li><span>Coffy</span><span>20</span></li>
+        <li><span>Red Tea</span><span>10</span></li>
+        <li><span>Milk Tea</span><span>10</span></li>
+        <li><span>Cappuccino</span><span>200</span></li>
+        <li><span>Latte</span><span>150</span></li>
+        <li><span>Espresso</span><span>150</span></li>
+        <li><span>Tea (Assorted)</span><span>20</span></li>
+      </ul>
+    </section>
+
+    <section class="menu-section">
+      <h2>Breakfast</h2>
+      <ul>
+        <li><span>Seviyaan Kheer</span><span>50</span></li>
+        <li><span>Avocado Toast</span><span>200</span></li>
+        <li><span>Breakfast Burrito</span><span>100</span></li>
+        <li><span>Omelette</span><span>50</span></li>
+        <li><span>Pancakes</span><span>160</span></li>
+      </ul>
+    </section>
+
+    <section class="menu-section">
+      <h2>Desserts</h2>
+      <ul>
+        <li><span>Basan Ke Laddu(2 pcs)</span><span>20</span></li>
+        <li><span>Gujiya(5 pcs)</span><span>30</span></li>
+        <li><span>Chocolate Cake</span><span>300</span></li>
+        <li><span>Cheesecake</span><span>50</span></li>
+        <li><span>Cookies (3 pcs)</span><span>50</span></li>
+        <li><span>Brownie</span><span>500</span></li>
+      </ul>
+    </section>
+
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const loggedIn = localStorage.getItem('loggedIn') === 'true';
+
+    const signup = document.getElementById('signupNav');
+    const login = document.getElementById('loginNav');
+    const logout = document.getElementById('logoutNav');
+    const menu = document.getElementById('menuNav');
+    const contact = document.getElementById('contactNav');
+
+    if (loggedIn) {
+        // User Logged In
+        signup.style.display = 'none';
+        login.style.display = 'none';
+
+        menu.style.display = 'block';
+        contact.style.display = 'block';
+        logout.style.display = 'block';
+
+    } else {
+        // User NOT Logged In
+        signup.style.display = 'block';
+        login.style.display = 'block';
+
+        menu.style.display = 'none';
+        contact.style.display = 'none';
+        logout.style.display = 'none';
+    }
+});
+</script>
+</body>
+
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <link rel="icon" href="http://127.0.0.1:3000/logo2.jpg">
+  <link rel="stylesheet" href="Logout.css">
+  <title>CAFE LOGOUT</title>
+
+  <style>
+    .navbar-nav .nav-link {
+      font-size: 1.1rem;
+      transition: color 0.3s ease;
+    }
+
+
+    .navbar-nav .nav-link:hover {
+      color: white !important;
+    }
+
+
+    .navbar-collapse .nav-link:hover {
+      color: white !important;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header style="background-color:#cdbba4;">
+    <nav class="navbar navbar-expand-lg navbar-light shadow-sm" style="background-color:#cdbba4;">
+
+      <div class="container-fluid px-5">
+
+        <a class="navbar-brand" href="#">
+          <img src="logo2.jpg" alt="logo" height="100">
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+         <ul class="navbar-nav mx-auto gap-4">
+    <li class="nav-item" id="homeNav">
+        <a class="nav-link fs-4 text-dark" href="index.html">Home</a>
+    </li>
+
+    <li class="nav-item" id="menuNav">
+        <a class="nav-link fs-4 text-dark" href="Menu.html">Menu</a>
+    </li>
+
+    <li class="nav-item" id="contactNav">
+        <a class="nav-link fs-4 text-dark" href="Contact us.html">Contact Us</a>
+    </li>
+
+    <li class="nav-item" id="signupNav">
+        <a class="nav-link fs-4 text-dark" href="SignUp.html">SignUp</a>
+    </li>
+
+    <li class="nav-item" id="loginNav">
+        <a class="nav-link fs-4 text-dark" href="Login.html">Login</a>
+    </li>
+
+    <li class="nav-item" id="logoutNav">
+        <a class="nav-link fs-4 text-dark" href="Logout.html">Logout</a>
+    </li>
+</ul>
+        </div>
+
+      </div>
+    </nav>
+  </header>
+
+  <div class="parent">
+
+    <div class="child1">
+      <h1 style="text-align: center; font-size: 80px;">Logout</h1><br>
+    </div>
+
+    <div class="parent2">
+
+      <!-- ======== LOGOUT FORM START ======== -->
+      <div class="child2" style="text-align:center; padding:40px;">
+        <h2>Are you sure you want to Logout?</h2>
+        <form onsubmit="redirectHome(event)">
+          <button type="submit" style="padding:15px 40px; font-size:20px; cursor:pointer;">
+            Logout
+          </button>
+        </form>
+      </div>
+      <!-- ======== LOGOUT FORM END ======== -->
+
+      <div class="child3">
+        <img src="https://cdn.prod.website-files.com/66456ff69b6aadbdb065af90/684ff40cb5ddb0029dfdb9fd_Banner.jpg"
+          alt="no img">
+      </div>
+    </div>
+
+    <div>
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d228625.1720731363!2d80.17322177615125!3d26.447078775943268!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399c4770b127c46f%3A0x1778302a9fbe7b41!2sKanpur%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1757278058677!5m2!1sen!2sin"
+        width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy">
+      </iframe>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+ <script>
+function redirectHome(event) {
+    event.preventDefault();
+    localStorage.removeItem('loggedIn');
+    window.location.href = 'index.html';
+}
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const loggedIn = localStorage.getItem('loggedIn') === 'true';
+
+    const signup = document.getElementById('signupNav');
+    const login = document.getElementById('loginNav');
+    const logout = document.getElementById('logoutNav');
+    const menu = document.getElementById('menuNav');
+    const contact = document.getElementById('contactNav');
+
+    if (loggedIn) {
+        // User Logged In
+        signup.style.display = 'none';
+        login.style.display = 'none';
+
+        menu.style.display = 'block';
+        contact.style.display = 'block';
+        logout.style.display = 'block';
+
+    } else {
+        // User NOT Logged In
+        signup.style.display = 'block';
+        login.style.display = 'block';
+
+        menu.style.display = 'none';
+        contact.style.display = 'none';
+        logout.style.display = 'none';
+    }
+});
+</script>
+</body>
+
+</html>
